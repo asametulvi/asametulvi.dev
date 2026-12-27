@@ -1,0 +1,276 @@
+:root {
+  --white: #ffffff;
+  --ink: #36404a;
+  --blue: #143f61;
+  --blue-light: #437fac;
+  --slate: #566573;
+}
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: var(--white);
+  color: var(--ink);
+  font:
+    400 1.25rem/1.5 'Nunito Variable',
+    system-ui,
+    sans-serif;
+}
+h1,
+p,
+ul {
+  margin: 0;
+  padding: 0;
+}
+ul {
+  list-style: none;
+}
+a {
+  color: inherit;
+  text-underline-offset: 0.3em;
+}
+:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+
+.disc {
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 50%;
+  background: var(--blue);
+  color: var(--white);
+  transition:
+    background 0.2s,
+    color 0.2s;
+}
+.disc:hover {
+  background: var(--blue-light);
+}
+.language {
+  position: absolute;
+  top: 1.25rem;
+  right: 0.875rem;
+}
+/* Sits on the blue area, so the hover colours are inverted. */
+.language:hover {
+  background: var(--white);
+  color: var(--blue);
+}
+
+.page {
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+}
+header {
+  display: grid;
+  place-items: center;
+  min-height: 36svh;
+  padding: 2.5rem 1.5rem;
+  background: linear-gradient(var(--blue) 0 0) no-repeat;
+}
+main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: clamp(1.75rem, min(6svh, 9vw), 4rem) 1.5rem 2rem;
+  text-align: center;
+}
+.photo {
+  display: block;
+  width: 8rem;
+  height: 8rem;
+  border: 4px solid var(--white);
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: 50% 45%;
+}
+h1 {
+  margin: 0 0 0.2rem;
+  font-size: min(12vw, 5rem);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+h1 span {
+  color: var(--blue);
+}
+.role {
+  margin-bottom: clamp(1.3rem, 2.5svh + 0.3rem, 1.8rem);
+  color: var(--slate);
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+.intro {
+  max-width: 26em;
+  color: var(--slate);
+}
+h1 + .intro {
+  margin-top: 0.75rem;
+}
+.links {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  padding-bottom: 1.75rem;
+}
+.links a:focus-visible {
+  outline-color: var(--ink);
+}
+.code {
+  color: var(--white);
+  font-size: 4.5rem;
+  font-weight: 700;
+  line-height: 1;
+}
+.button {
+  display: block;
+  width: fit-content;
+  margin: 0 auto 1.75rem;
+  padding: 0.6rem 1.5rem;
+  border-radius: 99px;
+  background: var(--blue);
+  color: var(--white);
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 0.2s;
+}
+.button:hover {
+  background: var(--blue-light);
+}
+.button:focus-visible {
+  outline-color: var(--ink);
+}
+
+/* Wide screens: blue column on the left, content on the right. */
+@media (min-width: 60rem) {
+  .page {
+    display: grid;
+    grid-template: 1fr auto auto 1fr / clamp(13rem, 17vw, 18rem) 1fr;
+  }
+  header {
+    grid-row: 1 / -1;
+    grid-template-rows: subgrid;
+    padding: 0;
+  }
+  /* Sits on the white area here. */
+  .language {
+    top: 2rem;
+    right: 3.5rem;
+    background: none;
+    color: var(--blue);
+  }
+  .language:hover {
+    background: var(--blue);
+    color: var(--white);
+  }
+  /* Aligns the top of the photo with the cap height of the name. */
+  .photo {
+    grid-row: 2;
+    align-self: start;
+    width: 10rem;
+    height: 10rem;
+    margin-top: 0.87rem;
+  }
+  main {
+    grid-area: 2 / 2;
+    align-items: flex-start;
+    padding: 0 4rem;
+    text-align: left;
+  }
+  .intro {
+    max-width: 54em;
+  }
+  footer {
+    grid-area: 3 / 2;
+    padding: 4rem 4rem 2rem;
+  }
+  .links {
+    justify-content: flex-start;
+    padding: 0;
+  }
+  .code {
+    grid-row: 2;
+    align-self: start;
+    margin-top: 0.87rem;
+  }
+  .button {
+    margin: 0;
+  }
+}
+
+/* Load animation: the blue area fills, the photo appears, then the content follows in order. */
+@media (prefers-reduced-motion: no-preference) {
+  header {
+    animation: fill 0.7s cubic-bezier(0.65, 0, 0.35, 1) backwards;
+    --empty: 100% 0;
+  }
+  .photo,
+  .code {
+    animation: pop 0.6s 0.45s cubic-bezier(0.34, 1.4, 0.64, 1) backwards;
+  }
+  h1,
+  .role,
+  .intro,
+  .links li,
+  .button {
+    animation: rise 0.6s var(--delay) cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  }
+  h1 {
+    --delay: 0.6s;
+  }
+  .role {
+    --delay: 0.7s;
+  }
+  .intro {
+    --delay: 0.8s;
+  }
+  .button {
+    --delay: 0.9s;
+  }
+  .links li {
+    --delay: calc(0.9s + var(--i) * 0.06s);
+  }
+  .language {
+    animation: appear 0.5s 1.15s backwards;
+  }
+}
+@media (prefers-reduced-motion: no-preference) and (min-width: 60rem) {
+  header {
+    --empty: 0 100%;
+  }
+}
+@keyframes fill {
+  from {
+    background-size: var(--empty);
+  }
+  to {
+    background-size: 100% 100%;
+  }
+}
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: scale(0.7);
+  }
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(1.25rem);
+  }
+}
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}

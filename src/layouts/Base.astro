@@ -1,0 +1,41 @@
+---
+import '@fontsource-variable/nunito';
+import '../styles/global.css';
+import { content, type Lang } from '../data/content';
+
+interface Props {
+  lang: Lang;
+  title?: string;
+  noindex?: boolean;
+}
+const { lang, title = content[lang].title, noindex = false } = Astro.props;
+const { description } = content[lang];
+const site = Astro.site;
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#143f61" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    {noindex && <meta name="robots" content="noindex" />}
+    {site && !noindex && (
+      <Fragment>
+        <link rel="canonical" href={new URL(Astro.url.pathname, site)} />
+        <link rel="alternate" hreflang="en" href={new URL('/', site)} />
+        <link rel="alternate" hreflang="tr" href={new URL('/tr/', site)} />
+        <link rel="alternate" hreflang="x-default" href={new URL('/', site)} />
+      </Fragment>
+    )}
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

@@ -1,0 +1,85 @@
+---
+import { Image } from 'astro:assets';
+import portrait from '../assets/portrait-small.webp';
+import World from '../icons/world.svg';
+import Mail from '../icons/mail.svg';
+import LinkedIn from '../icons/brand-linkedin.svg';
+import GitHub from '../icons/brand-github.svg';
+import X from '../icons/brand-x.svg';
+import Instagram from '../icons/brand-instagram.svg';
+import Base from '../layouts/Base.astro';
+import { content, links, type Lang } from '../data/content';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = content[lang];
+const icons = [
+  { name: t.email, url: links.email, Icon: Mail },
+  { name: 'LinkedIn', url: links.linkedin, Icon: LinkedIn },
+  { name: 'GitHub', url: links.github, Icon: GitHub },
+  { name: 'X', url: links.x, Icon: X },
+  { name: 'Instagram', url: links.instagram, Icon: Instagram },
+];
+---
+
+<Base lang={lang}>
+  <div class="page">
+    <header>
+      {lang === 'en' ? (
+        <a
+          class="disc language"
+          href="/tr/"
+          hreflang="tr"
+          lang="tr"
+          aria-label="Türkçe"
+          title="Türkçe"
+        >
+          <World width={26} height={26} stroke-width={1.6} aria-hidden="true" />
+        </a>
+      ) : (
+        <a
+          class="disc language"
+          href="/"
+          hreflang="en"
+          lang="en"
+          aria-label="English"
+          title="English"
+        >
+          <World width={26} height={26} stroke-width={1.6} aria-hidden="true" />
+        </a>
+      )}
+      <Image
+        class="photo"
+        src={portrait}
+        alt={t.photoAlt}
+        width={160}
+        height={160}
+        densities={[1, 2, 3]}
+        loading="eager"
+        fetchpriority="high"
+      />
+    </header>
+
+    <main>
+      <h1 lang="tr">
+        Abdussamet <span>Ulvi</span>
+      </h1>
+      <p class="role">{t.role}</p>
+      <p class="intro">{t.intro}</p>
+    </main>
+
+    <footer>
+      <ul class="links" aria-label={t.linksLabel}>
+        {icons.map(({ name, url, Icon }, i) => (
+          <li style={`--i: ${i}`}>
+            <a class="disc" href={url} aria-label={name} title={name}>
+              <Icon width={26} height={26} stroke-width={1.6} aria-hidden="true" />
+            </a>
+          </li>
+        ))}
+      </ul>
+    </footer>
+  </div>
+</Base>
