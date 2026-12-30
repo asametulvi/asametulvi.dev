@@ -9,7 +9,9 @@ interface Props {
   noindex?: boolean;
 }
 const { lang, title = content[lang].title, noindex = false } = Astro.props;
-const { description } = content[lang];
+const { title: name, description } = content[lang];
+const locales = { en: 'en_US', tr: 'tr_TR' };
+const otherLang = lang === 'en' ? 'tr' : 'en';
 const site = Astro.site;
 ---
 
@@ -21,10 +23,10 @@ const site = Astro.site;
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="theme-color" content="#143f61" />
-    <meta property="og:type" content="website" />
-    <meta property="og:title" content={title} />
-    <meta property="og:description" content={description} />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="author" content={name} />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     {noindex && <meta name="robots" content="noindex" />}
     {site && !noindex && (
       <Fragment>
@@ -32,6 +34,25 @@ const site = Astro.site;
         <link rel="alternate" hreflang="en" href={new URL('/', site)} />
         <link rel="alternate" hreflang="tr" href={new URL('/tr/', site)} />
         <link rel="alternate" hreflang="x-default" href={new URL('/', site)} />
+        <meta property="og:type" content="website" />
+        <meta property="og:site_name" content={name} />
+        <meta property="og:title" content={title} />
+        <meta property="og:description" content={description} />
+        <meta property="og:url" content={new URL(Astro.url.pathname, site)} />
+        <meta property="og:locale" content={locales[lang]} />
+        <meta property="og:locale:alternate" content={locales[otherLang]} />
+        <meta property="og:image" content={new URL(`/og-${lang}.png`, site)} />
+        <meta property="og:image:type" content="image/png" />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta property="og:image:alt" content={`${name}, ${content[lang].role}`} />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:site" content="@ulvisamet_" />
+        <meta name="twitter:creator" content="@ulvisamet_" />
+        <meta name="twitter:title" content={title} />
+        <meta name="twitter:description" content={description} />
+        <meta name="twitter:image" content={new URL(`/og-${lang}.png`, site)} />
+        <meta name="twitter:image:alt" content={`${name}, ${content[lang].role}`} />
       </Fragment>
     )}
   </head>
